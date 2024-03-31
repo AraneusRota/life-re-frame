@@ -1,26 +1,26 @@
 (ns hello-re-frame.views
   (:require
-   [re-frame.core :as re-frame]
-   [re-com.core :as re-com :refer [at]]
-   [re-pressed.core :as rp]
-   [hello-re-frame.events :as events]
-   [hello-re-frame.styles :as styles]
-   [hello-re-frame.subs :as subs]))
+    [re-frame.core :as re-frame]
+    [re-com.core :as re-com :refer [at]]
+    [re-pressed.core :as rp]
+    [hello-re-frame.events :as events]
+    [hello-re-frame.styles :as styles]
+    [hello-re-frame.subs :as subs]))
 
 
 (defn dispatch-keydown-rules []
   (re-frame/dispatch
-   [::rp/set-keydown-rules
-    {:event-keys [[[::events/set-re-pressed-example "Hello, world!"]
-                   [{:keyCode 72} ;; h
-                    {:keyCode 69} ;; e
-                    {:keyCode 76} ;; l
-                    {:keyCode 76} ;; l
-                    {:keyCode 79}]]] ;; o
+    [::rp/set-keydown-rules
+     {:event-keys [[[::events/set-re-pressed-example "Hello, world!"]
+                    [{:keyCode 72}                          ;; h
+                     {:keyCode 69}                          ;; e
+                     {:keyCode 76}                          ;; l
+                     {:keyCode 76}                          ;; l
+                     {:keyCode 79}]]]                       ;; o
 
 
-     :clear-keys
-     [[{:keyCode 27}]]}])) ;; escape
+      :clear-keys
+      [[{:keyCode 27}]]}]))                                 ;; escape
 
 
 (defn display-re-pressed-example []
@@ -33,9 +33,9 @@
 
      [:div
       [re-com/button
-       :src      (at)
+       :src (at)
        :on-click dispatch-keydown-rules
-       :label    "set keydown rules"]]
+       :label "set keydown rules"]]
 
      [:p
       [:span
@@ -46,22 +46,22 @@
 
      (when-let [rpe @re-pressed-example]
        [re-com/alert-box
-        :src        (at)
+        :src (at)
         :alert-type :info
-        :body       rpe])]))
+        :body rpe])]))
 
 (defn title []
   (let [name (re-frame/subscribe [::subs/name])]
     [re-com/title
-     :src   (at)
+     :src (at)
      :label (str "Hello from " @name)
      :level :level1
      :class (styles/level1)]))
 
 (defn main-panel []
   [re-com/v-box
-   :src      (at)
-   :height   "100%"
+   :src (at)
+   :height "100%"
    :children [[title]
               [display-re-pressed-example]]])
 

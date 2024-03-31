@@ -1,11 +1,11 @@
 (ns hello-re-frame.core
   (:require
-   [reagent.dom :as rdom]
-   [re-frame.core :as re-frame]
-   [re-pressed.core :as rp]
-   [hello-re-frame.events :as events]
-   [hello-re-frame.views :as views]
-   [hello-re-frame.config :as config]))
+    [reagent.dom :as rdom]
+    [re-frame.core :as re-frame]
+    [re-pressed.core :as rp]
+    [hello-re-frame.events :as events]
+    [hello-re-frame.views :as views]
+    [hello-re-frame.config :as config]))
 
 (defn dev-setup []
   (when config/debug?

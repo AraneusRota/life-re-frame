@@ -1,13 +1,13 @@
 (ns hello-re-frame.subs
   (:require
-   [re-frame.core :as re-frame]))
+    [re-frame.core :as re-frame]))
 
 (re-frame/reg-sub
- ::name
- (fn [db]
-   (:name db)))
+  ::name
+  (fn [db]
+    (:name db)))
 
 (re-frame/reg-sub
- ::re-pressed-example
- (fn [db _]
-   (:re-pressed-example db)))
+  ::re-pressed-example
+  (fn [db _]
+    (:re-pressed-example db)))
