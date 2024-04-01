@@ -1,4 +1,5 @@
 (ns hello-re-frame.db)
 
 (def default-db
-  {:name "re-frame"})
+  {:name        "re-frame"
+   :alive-cells #{}})

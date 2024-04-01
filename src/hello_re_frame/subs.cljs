@@ -11,3 +11,8 @@
   ::re-pressed-example
   (fn [db _]
     (:re-pressed-example db)))
+
+(re-frame/reg-sub
+  ::alive
+  (fn [db]
+    (:alive-cells db)))
