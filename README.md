@@ -1,4 +1,14 @@
-# hello-re-frame
+# Life of re-frame
+
+[life-re-frame-showcase.webm](https://github.com/user-attachments/assets/923a54cd-42da-466a-967b-45858ed9ca5f)
+
+Start with
+```sh
+npm install
+npx shadow-cljs watch app
+```
+
+# Generated README
 
 A [re-frame](https://github.com/day8/re-frame) application designed to ... well, that part is up to
 you.
