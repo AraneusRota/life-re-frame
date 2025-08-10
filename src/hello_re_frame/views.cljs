@@ -40,22 +40,11 @@
   (let [re-pressed-example (re-frame/subscribe [::subs/re-pressed-example])]
     [:div
 
-     [:p
-      "Re-pressed is listening for keydown events. However, re-pressed
-      won't trigger any events until you set some keydown rules."]
-
      [:div
       [re-com/button
        :src (at)
        :on-click (fn [] (do (js/setInterval #(re-frame/dispatch [::events/tick]) 16) (reset! running true) (dispatch-keydown-rules)))
-       :label "set keydown rules"]]
-
-     [:p
-      [:span
-       "After clicking the button, you will have defined a rule that
-       will display a message when you type "]
-      [:strong [:code "hello"]]
-      [:span ". So go ahead, try it out!"]]
+       :label "start life"]]
 
      (when-let [rpe @re-pressed-example]
        [re-com/alert-box
